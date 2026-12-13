@@ -28,7 +28,7 @@ func New(learningRate float64) LMS {
 
 // UpdateWeights updates the weights of the LMS algorithm using the given input, weights, and desired output.
 // w(new) = w(old) + (2 * mu * e * x)
-// where (error) e = d - w * x
+// where (error) e = d - (w dot x)
 // Stable for 0 < μ < 1/tr(R); see DetermineLearningRate.
 func (lms LMS) UpdateWeights(input, weights []float64, desired float64) ([]float64, error) {
 	if len(input) != len(weights) {
